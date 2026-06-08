@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Gahungu Kevin Key — Software Engineering student and Full-Stack Developer based in Turkana, Kenya, building technology-driven humanitarian solutions."
+    />
+    <meta name="theme-color" content="#020617" />
+    <title>Gahungu Kevin Key — Full-Stack Developer & Humanitarian Tech Innovator</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("kevin-theme");
+          var theme = stored === "light" ? "light" : "dark";
+          if (theme === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
