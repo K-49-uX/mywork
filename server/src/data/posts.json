@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "hello-world",
+    "title": "Hello from the portfolio backend",
+    "excerpt": "A short note on why I added a Node/Express API behind this React site.",
+    "tags": ["meta", "node", "express"],
+    "publishedAt": "2026-06-01",
+    "body": "This portfolio now ships with a small Express API powering the contact form, view counter, resume-download tracker, and this very blog feed. It runs as a separate Render Web Service while the frontend stays on Render Static Hosting."
+  },
+  {
+    "slug": "humanitarian-tech-in-turkana",
+    "title": "Building humanitarian tech from Turkana",
+    "excerpt": "How field constraints shape the way I architect community-facing platforms.",
+    "tags": ["humanitarian", "engineering"],
+    "publishedAt": "2026-05-15",
+    "body": "Working in low-connectivity, high-impact environments forces you to think differently about state, caching, and accessibility. Here are the patterns I've found useful when building tools for refugee and host communities."
+  }
+]

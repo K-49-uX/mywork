@@ -1,8 +1,24 @@
+import { useEffect, useState } from "react";
 import profileData from "../data/profile.js";
 import SectionHeading from "./SectionHeading.jsx";
 import SocialIcon from "./SocialIcon.jsx";
+import ContactForm from "./ContactForm.jsx";
+import { api } from "../lib/api.js";
 
 export default function Footer() {
+  const [views, setViews] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .trackView()
+      .then((d) => !cancelled && setViews(d.views))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <footer
       id="contact"
@@ -30,13 +46,9 @@ export default function Footer() {
               tech, community platforms, and frontend engineering work.
             </p>
 
-            <a
-              href={`mailto:${profileData.email}`}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 text-sm font-bold tracking-wide text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5"
-            >
-              Send a Message
-              <span aria-hidden="true">→</span>
-            </a>
+            <div className="mt-6">
+              <ContactForm />
+            </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800/80 dark:bg-slate-900/40">
@@ -191,6 +203,11 @@ export default function Footer() {
         <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-slate-200 pt-6 font-mono text-[11px] text-slate-500 dark:border-slate-900 dark:text-slate-600 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {profileData.name}
+            {views !== null && (
+              <span className="ml-3 text-slate-400 dark:text-slate-600">
+                · {views.toLocaleString()} views
+              </span>
+            )}
           </p>
           <p>
             Crafted with{" "}

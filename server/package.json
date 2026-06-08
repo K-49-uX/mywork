@@ -1,0 +1,26 @@
+{
+  "name": "kevin-portfolio-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "build:client": "npm --prefix ../kevin-portfolio install && npm --prefix ../kevin-portfolio run build",
+    "build": "npm install && npm run build:client",
+    "render-build": "npm run build"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.9.16",
+    "zod": "^3.24.1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kevin-portfolio-root",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm --prefix kevin-portfolio install && npm --prefix kevin-portfolio run build && npm --prefix server install",
+    "start": "npm --prefix server start"
+  }
+}

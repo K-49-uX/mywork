@@ -1,7 +1,12 @@
 import profileData from "../data/profile.js";
 import SectionHeading from "./SectionHeading.jsx";
+import { api } from "../lib/api.js";
 
 export default function Resume() {
+  const trackDownload = () => {
+    api.trackResume().catch(() => {});
+  };
+
   return (
     <section
       id="resume"
@@ -33,6 +38,7 @@ export default function Resume() {
             <a
               href={profileData.cv}
               download
+              onClick={trackDownload}
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-2.5 text-sm font-bold tracking-wide text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5"
             >
               <span aria-hidden="true">↓</span>
