@@ -24,17 +24,40 @@ const app = express();
 app.set("trust proxy", 1); // Render sits behind a proxy
 // Helmet's default CSP can block Vite assets; relax it for the static bundle.
 app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+// CORS: always allow same-origin (the bundled frontend talks to /api on
+// the same host); otherwise honour the configured allowlist.
 app.use(
   cors({
     origin(origin, cb) {
-      // allow same-origin / curl / health checks (no Origin header)
       if (!origin) return cb(null, true);
       if (config.corsOrigins.includes(origin)) return cb(null, true);
-      return cb(new Error(`Origin ${origin} not allowed by CORS`));
+      return cb(null, false);
     },
     credentials: false,
   }),
 );
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (!origin || res.getHeader("Access-Control-Allow-Origin")) return next();
+  let originHost;
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    return next();
+  }
+  if (originHost !== req.headers.host) return next();
+  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Vary", "Origin");
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
+    res.setHeader(
+      "Access-Control-Allow-Headers",
+      req.headers["access-control-request-headers"] ?? "Content-Type",
+    );
+    return res.sendStatus(204);
+  }
+  next();
+});
 app.use(express.json({ limit: "32kb" }));
 app.use(morgan(config.nodeEnv === "production" ? "combined" : "dev"));
 
