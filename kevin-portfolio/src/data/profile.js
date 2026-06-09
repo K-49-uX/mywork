@@ -80,6 +80,7 @@ const profileData = {
       tagline: "Breaking Health Information Barriers",
       desc: "Architecting an accessible digital community health platform targeted at reducing information barriers for isolated and vulnerable populations. Optimized for performance on lower-bandwidth mobile networks.",
       tech: ["React.js", "Modern JavaScript", "Flexbox/Grid", "Mobile-First"],
+      liveUrl: "https://afyaconnect-coqs.onrender.com",
     },
     {
       title: "Responsive Frontend Web Portfolio",

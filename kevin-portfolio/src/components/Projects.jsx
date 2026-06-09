@@ -64,6 +64,18 @@ export default function Projects() {
                 </span>
               ))}
             </div>
+
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-600 transition-colors hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
+              >
+                View Live
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </article>
         ))}
       </div>
