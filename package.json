@@ -6,7 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm --prefix kevin-portfolio install && npm --prefix kevin-portfolio run build && npm --prefix server install",
+    "build": "npm --prefix kevin-portfolio install --include=dev && npm --prefix kevin-portfolio run build && npm --prefix server install --omit=dev",
     "start": "npm --prefix server start"
   }
 }
